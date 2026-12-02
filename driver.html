@@ -66,12 +66,20 @@ const message = document.getElementById("message");
 
 async function login(){
   message.textContent = "Кирүү текшерилүүдө...";
+
   const {data,error} = await db.auth.signInWithPassword({
     email: document.getElementById("email").value.trim(),
     password: document.getElementById("password").value
   });
-  if(error){message.textContent=error.message;return;}
-  showDashboard(data.user);
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "";
+  await showDashboard(data.user);
+
   console.log("DASHBOARD АЧЫЛДЫ");
 }
 let gpsWatchId = null;
