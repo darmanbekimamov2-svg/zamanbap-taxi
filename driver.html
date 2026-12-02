@@ -102,14 +102,17 @@ console.log("AUTH ERROR:", authError);
     async (position) => {
       const { latitude, longitude } = position.coords;
 
-      const { error } = await db
-        .from("driver_locations")
-        .upsert({
-          user_id: user.id,
-          latitude,
-          longitude,
-          updated_at: new Date().toISOString()
-        }, { onConflict: "user_id" });
+     const { data, error } = await db
+  .from("driver_locations")
+  .update({
+    latitude,
+    longitude,
+    updated_at: new Date().toISOString()
+  })
+  .eq("user_id", user.id)
+  .select();
+
+console.log("GPS UPDATE:", data, error);
 
       if (error) {
         console.log("GPS ТОЛУК КАТАСЫ:", error);
