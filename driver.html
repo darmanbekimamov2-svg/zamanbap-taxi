@@ -84,7 +84,12 @@ async function login(){
 }
 let gpsWatchId = null;
 
-function startGpsTracking(user) {
+async function startGpsTracking(user) {
+const { data: authData, error: authError } = await db.auth.getUser();
+
+console.log("DASHBOARD USER ID:", user.id);
+console.log("SUPABASE AUTH USER ID:", authData.user?.id);
+console.log("AUTH ERROR:", authError); 
   if (!navigator.geolocation) {
     document.getElementById("gpsStatus").textContent = "GPS жеткиликсиз";
     return;
