@@ -387,7 +387,11 @@ async function updateOrderStatus(id, status, btn){
     return;
   }
 
-  message.textContent = "Буйрутманын абалы өзгөрдү!";
+ message.textContent = "Буйрутманын абалы өзгөрдү!";
+
+setTimeout(() => {
+  message.textContent = "";
+}, 3000);
   await loadOrders();
   await loadDriverStats(user);
   await loadDriverHistory(user);
