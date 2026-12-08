@@ -44,6 +44,25 @@ button{background:#1677cc;color:white;border:0;font-weight:bold;cursor:pointer}
 </div>
 <div id="dashboard" class="hidden">
 <p id="driver"></p>
+
+<h3>🚘 Менин унаам</h3>
+
+<input
+  type="text"
+  id="carModel"
+  placeholder="Унаанын маркасы (мисалы: Lacetti)"
+>
+
+<input
+  type="text"
+  id="carNumber"
+  placeholder="Мамлекеттик номери"
+>
+
+<button onclick="saveCarInfo()">Унаа маалыматын сактоо</button>
+
+<p id="carMessage"></p>
+
 <p id="gpsStatus">GPS текшерилүүдө...</p>
 <button onclick="loadOrders()">Буйрутмаларды жаңылоо</button>
 <div id="orders"></div>
@@ -63,7 +82,41 @@ const db = supabase.createClient(
 );
 
 const message = document.getElementById("message");
+async function saveCarInfo(){
+  const {data:{user}} = await db.auth.getUser();
 
+  if(!user){
+    document.getElementById("carMessage").textContent =
+      "Аккаунтка кайра кириңиз";
+    return;
+  }
+
+  const carModel = document.getElementById("carModel").value.trim();
+  const carNumber = document.getElementById("carNumber").value.trim();
+
+  if(!carModel || !carNumber){
+    document.getElementById("carMessage").textContent =
+      "Унаанын маркасын жана номерин толтуруңуз";
+    return;
+  }
+
+  const {error} = await db
+    .from("user_roles")
+    .update({
+      car_model: carModel,
+      car_number: carNumber
+    })
+    .eq("user_id", user.id);
+
+  if(error){
+    document.getElementById("carMessage").textContent =
+      "Ката: " + error.message;
+    return;
+  }
+
+  document.getElementById("carMessage").textContent =
+    "Унаа маалыматы сакталды!";
+}
 async function login(){
   message.textContent = "Кирүү текшерилүүдө...";
 
