@@ -429,11 +429,19 @@ async function checkOrderStatus() {
       escapeHTML(statusNames[order.status] || order.status) +
       '</div>';
 
-    document.getElementById("driverInfo").innerHTML =
-      order.driver_name
-      ? '<div class="message info"><b>Айдоочу:</b> ' +
-        escapeHTML(order.driver_name) + '</div>'
-      : '<p class="muted">Айдоочу дайындалышын күтүңүз.</p>';
+ 
+document.getElementById("driverInfo").innerHTML =
+  order.driver_name
+  ? '<div class="message info">' +
+    '<b>Айдоочу:</b> ' +
+    escapeHTML(order.driver_name) +
+    '<br><b>Унаасы:</b> ' +
+    escapeHTML(order.car_model || "Маалымат жок") +
+    '<br><b>Мамлекеттик номери:</b> ' +
+    escapeHTML(order.car_number || "Маалымат жок") +
+    '</div>'
+  : '<p class="muted">Айдоочу дайындалышын күтүңүз.</p>';
+
 
     if (
       order.latitude !== null &&
