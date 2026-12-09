@@ -420,7 +420,13 @@ async function checkOrderStatus() {
     }
 
     const order = result.order;
-
+// Айдоочу кардарга жеткенде билдирүү
+if (order.status === "arrived") {
+  if (localStorage.getItem("arrived_" + order.id) !== "shown") {
+    alert("🟣 Айдоочу сизге жетти! Сураныч, айдоочуга кайрылыңыз.");
+    localStorage.setItem("arrived_" + order.id, "shown");
+  }
+}
     trackingCard.style.display = "block";
 
     document.getElementById("trackingInfo").innerHTML =
