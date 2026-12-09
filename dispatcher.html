@@ -79,7 +79,7 @@ await loadOrders();
 window.orderTimer = setInterval(async () => {
   console.log("Буйрутмалар автоматтык жаңыланууда...");
   await loadOrders();
-}, 5000);
+}, 30000);
 initMap();
 await loadDriverLocations();
 await loadDriverSummary();
