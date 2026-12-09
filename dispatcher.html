@@ -241,6 +241,7 @@ area.appendChild(div);
   });
 }
 
+
 async function loadOrders(){
   const {data,error}=await db.from("orders")
     .select("*").order("created_at",{ascending:false});
@@ -303,6 +304,15 @@ async function loadOrders(){
         "Кайдан: "+order.pickup_address+"<br>"+
         "Кайда: "+order.destination_address+"<br>"+
         "Абалы: "+order.status+"<br>"+
+
+        "<label>Жол акысы (сом):</label><br>"+
+        "<input type='number' min='0' step='1' "+
+        "id='fare-"+order.id+"' "+
+        "value='"+(order.fare ?? "")+"' "+
+        "placeholder='Сумманы киргизиңиз'><br>"+
+
+        "<button onclick='saveFare("+order.id+")'>Жол акысын сактоо</button><br>"+
+
         "<select id='driver-"+order.id+"'>"+
         driverOptions+"</select>"+
         "<button onclick='assignDriver("+order.id+")'>Айдоочуга бекитүү</button>";
@@ -310,6 +320,30 @@ async function loadOrders(){
       area.appendChild(div);
     });
   });
+}
+
+async function saveFare(orderId){
+
+  const input=document.getElementById("fare-"+orderId);
+  const fare=Number(input.value);
+
+  if(input.value.trim()==="" || !Number.isFinite(fare) || fare<0){
+    alert("Жол акысын туура киргизиңиз!");
+    return;
+  }
+
+  const {error}=await db
+    .from("orders")
+    .update({fare:fare})
+    .eq("id",orderId);
+
+  if(error){
+    alert("Ката: "+error.message);
+    return;
+  }
+
+  alert("Жол акысы ийгиликтүү сакталды!");
+  await loadOrders();
 }
 
 
