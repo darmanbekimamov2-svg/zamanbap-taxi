@@ -322,7 +322,30 @@ async function loadOrders(){
       "\nАбалы: "+order.status;
 
     div.appendChild(info);
+  if(order.driver_id === user.id){
 
+  const mapBtn = document.createElement("button");
+  mapBtn.textContent = "📍 Кардарга баруу";
+
+  mapBtn.onclick = () => {
+    if(
+      order.pickup_lat !== null &&
+      order.pickup_lng !== null &&
+      Number.isFinite(Number(order.pickup_lat)) &&
+      Number.isFinite(Number(order.pickup_lng))
+    ){
+      const url =
+        "https://www.google.com/maps/dir/?api=1&destination=" +
+        order.pickup_lat + "," + order.pickup_lng;
+
+      window.open(url, "_blank");
+    } else {
+      alert("Кардардын GPS координаты табылган жок. Даректи текшериңиз.");
+    }
+  };
+
+  div.appendChild(mapBtn);
+}
     if(order.driver_id === user.id){
       const label=document.createElement("p");
       label.textContent="Диспетчер бул буйрутманы сизге бекитти";
