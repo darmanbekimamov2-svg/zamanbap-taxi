@@ -312,7 +312,27 @@ function escapeHTML(value) {
 bookingForm.addEventListener("submit", async function(e) {
 
   e.preventDefault();
+// Кардардын GPS координатын алуу
+let pickupLat = null;
+let pickupLng = null;
 
+if (navigator.geolocation) {
+  try {
+    const position = await new Promise((resolve, reject) => {
+      navigator.geolocation.getCurrentPosition(
+        resolve,
+        reject,
+        { enableHighAccuracy: true, timeout: 15000 }
+      );
+    });
+
+    pickupLat = position.coords.latitude;
+    pickupLng = position.coords.longitude;
+
+  } catch (error) {
+    console.log("GPS алынган жок:", error.message);
+  }
+}
   const button = document.getElementById("submitButton");
 
   button.disabled = true;
@@ -325,7 +345,9 @@ bookingForm.addEventListener("submit", async function(e) {
     customer_phone:document.getElementById("phone").value.trim(),
     pickup_address:document.getElementById("pickup").value.trim(),
     destination_address:document.getElementById("destination").value.trim(),
-    payment_method:document.getElementById("payment").value
+    payment_method:document.getElementById("payment").value,
+    pickup_lat: pickupLat,
+    pickup_lng: pickupLng
   };
 
   try {
