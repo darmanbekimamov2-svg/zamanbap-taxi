@@ -429,11 +429,39 @@ if (order.status === "arrived") {
 }
     trackingCard.style.display = "block";
 
-  document.getElementById("trackingInfo").innerHTML =
+ 
+const fare = Number(order.fare);
+
+const fareText =
+  order.fare !== null &&
+  order.fare !== undefined &&
+  order.fare !== "" &&
+  Number.isFinite(fare)
+    ? fare.toLocaleString("ru-RU") + " сом"
+    : "Белгиленген эмес сом";
+
+const paymentNames = {
+  cash: "Накталай",
+  o_money: "О!Деньги"
+};
+
+const paymentText =
+  paymentNames[order.payment_method] ||
+  "Маалымат жок";
+
+document.getElementById("trackingInfo").innerHTML =
   '<p><b>Буйрутма №:</b> ' + escapeHTML(order.id) + '</p>' +
   '<div class="status">' +
   escapeHTML(statusNames[order.status] || order.status) +
   '</div>' +
+  (order.status === "completed"
+    ? '<div class="message info">' +
+      '<h3>🎉 Сапар аяктады!</h3>' +
+      '<p><b>Жол акысы:</b> ' + escapeHTML(fareText) + '</p>' +
+      '<p><b>Төлөм:</b> ' + escapeHTML(paymentText) + '</p>' +
+      '</div>'
+    : '');
+
 
   (order.status === "completed"
     ? '<div class="message info">' +
