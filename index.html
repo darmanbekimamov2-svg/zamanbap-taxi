@@ -508,10 +508,18 @@ document.getElementById("driverInfo").innerHTML =
 
       if (!driverMarker) {
 
-        driverMarker = L.marker(position)
-          .addTo(taxiMap)
-          .bindPopup("🚕 Айдоочу");
+        const taxiIcon = L.divIcon({
+  html: '<div style="font-size:32px;">🚕</div>',
+  className: "taxi-marker",
+  iconSize: [36, 36],
+  iconAnchor: [18, 18]
+});
 
+driverMarker = L.marker(position, {
+  icon: taxiIcon
+})
+.addTo(taxiMap)
+.bindPopup("🚕 Айдоочу");
       } else {
 
         driverMarker.setLatLng(position);
