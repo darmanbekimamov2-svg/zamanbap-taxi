@@ -394,6 +394,27 @@ async function loadOrders(){
       "\nАбалы: "+order.status;
 
     div.appendChild(info);
+    
+if (
+  order.driver_id === user.id &&
+  order.pickup_lat != null &&
+  order.pickup_lng != null &&
+  Number.isFinite(Number(order.pickup_lat)) &&
+  Number.isFinite(Number(order.pickup_lng))
+) {
+  const customerMapBtn = document.createElement("button");
+  customerMapBtn.textContent = "📍 Кардарды картадан көрсөтүү";
+
+  customerMapBtn.onclick = () => {
+    showCustomerMarker(
+      Number(order.pickup_lat),
+      Number(order.pickup_lng)
+    );
+  };
+
+  div.appendChild(customerMapBtn);
+}
+
   if(order.driver_id === user.id){
 
   const mapBtn = document.createElement("button");
