@@ -233,6 +233,11 @@ console.log("GPS UPDATE:", data, error);
 async function showDashboard(user){
   document.getElementById("login").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
+  initDriverMap();
+
+setTimeout(() => {
+  driverMap.invalidateSize();
+}, 200);
   document.getElementById("stats").style.display = "block";
   document.getElementById("driver").textContent="Айдоочу: "+user.email;
 
