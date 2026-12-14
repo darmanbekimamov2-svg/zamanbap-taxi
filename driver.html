@@ -183,6 +183,7 @@ function updateDriverMarker(latitude, longitude) {
 }
 
 
+
 function showCustomerMarker(latitude, longitude) {
   if (!driverMap) return;
 
@@ -193,23 +194,28 @@ function showCustomerMarker(latitude, longitude) {
   } else {
     customerMarker = L.marker(selectedCustomerPosition)
       .addTo(driverMap);
+
     customerMarker.bindPopup("📍 Кардардын турган жери");
   }
 
   customerMarker.openPopup();
 
   if (driverMarker) {
-    driverMap.fitBounds(
-      L.latLngBounds([
-        driverMarker.getLatLng(),
-        selectedCustomerPosition
-      ]),
-      { padding: [40, 40] }
-    );
+    const bounds = L.latLngBounds([
+      driverMarker.getLatLng(),
+      selectedCustomerPosition
+    ]);
+
+    driverMap.fitBounds(bounds, {
+      padding: [35, 35],
+      maxZoom: 15,
+      animate: false
+    });
   } else {
     driverMap.setView(selectedCustomerPosition, 15);
   }
 }
+
 
 async function startGpsTracking(user) {
 const { data: authData, error: authError } = await db.auth.getUser();
