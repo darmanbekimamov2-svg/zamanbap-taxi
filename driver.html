@@ -17,6 +17,14 @@ button{background:#1677cc;color:white;border:0;font-weight:bold;cursor:pointer}
 .hidden{display:none}
 #message{color:#d33;text-align:center}
 </style>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 </head>
 <body>
 <div class="container">
@@ -143,6 +151,35 @@ async function login(){
   console.log("DASHBOARD АЧЫЛДЫ");
 }
 let gpsWatchId = null;
+
+let driverMap = null;
+let driverMarker = null;
+let customerMarker = null;
+
+function initDriverMap() {
+  if (driverMap) return;
+
+  driverMap = L.map("driverMap").setView([40.15, 71.45], 13);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(driverMap);
+}
+
+function updateDriverMarker(latitude, longitude) {
+  if (!driverMap) return;
+
+  const position = [latitude, longitude];
+
+  if (!driverMarker) {
+    driverMarker = L.marker(position).addTo(driverMap);
+    driverMarker.bindPopup("🚕 Менин жайгашкан жерим");
+  } else {
+    driverMarker.setLatLng(position);
+  }
+
+  driverMap.setView(position, 15);
+}
 
 async function startGpsTracking(user) {
 const { data: authData, error: authError } = await db.auth.getUser();
