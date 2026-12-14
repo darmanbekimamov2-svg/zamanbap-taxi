@@ -199,7 +199,9 @@ function showCustomerMarker(latitude, longitude) {
   }
 
   customerMarker.openPopup();
-
+setTimeout(() => {
+  driverMap.invalidateSize(true);
+}, 300);
   if (driverMarker) {
     const bounds = L.latLngBounds([
       driverMarker.getLatLng(),
