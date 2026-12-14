@@ -198,7 +198,7 @@ console.log("AUTH ERROR:", authError);
   gpsWatchId = navigator.geolocation.watchPosition(
     async (position) => {
       const { latitude, longitude } = position.coords;
-
+      updateDriverMarker(latitude, longitude);
      const { data, error } = await db
   .from("driver_locations")
   .update({
