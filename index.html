@@ -315,7 +315,44 @@ function escapeHTML(value) {
     "'":"&#39;"
   }[c]));
 }
+// ДАРЕКТИ КООРДИНАТАГА АЙЛАНДЫРУУ
+async function getCoordinates(address) {
 
+  const url =
+    "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+    encodeURIComponent(address + ", Кыргызстан");
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if (!data.length) {
+    throw new Error("Дарек картадан табылган жок: " + address);
+  }
+
+  return {
+    lat: Number(data[0].lat),
+    lng: Number(data[0].lon)
+  };
+}
+
+
+// АВТОМОБИЛЬ ЖОЛУН ЭСЕПТӨӨ
+async function getRoadDistance(start, end) {
+
+  const url =
+    `https://router.project-osrm.org/route/v1/driving/` +
+    `${start.lng},${start.lat};${end.lng},${end.lat}` +
+    `?overview=false`;
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if (!data.routes || !data.routes.length) {
+    throw new Error("Автомобиль жолу табылган жок");
+  }
+
+  return data.routes[0].distance / 1000;
+}
 // БУЙРУТМА БЕРҮҮ
 
 bookingForm.addEventListener("submit", async function(e) {
