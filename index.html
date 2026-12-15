@@ -631,7 +631,13 @@ document.getElementById("stopTracking")
 if (localStorage.getItem("taxiTracking")) {
   startTracking();
 }
+// ТАКСИ ТАРИФИ
+const BASE_FARE = 5;
+const PRICE_PER_KM = 15;
 
+function calculateFare(distanceKm) {
+  return Math.ceil(BASE_FARE + distanceKm * PRICE_PER_KM);
+}
 </script>
 </body>
 </html>
