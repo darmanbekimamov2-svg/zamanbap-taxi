@@ -212,7 +212,16 @@ footer {
       <option value="cash">Накталай</option>
       <option value="o_money">О!Деньги</option>
     </select>
+<div id="fareInfo" style="margin-top:15px;">
+  <p>Жол аралыгы: <span id="distance">Эсептеле элек</span></p>
+  <p>Жол акысы: <strong id="fare">Эсептеле элек</strong></p>
+</div>
 
+<div id="fareConfirm" style="display:none; margin-top:15px;">
+  <p>Ушул баа менен барууга макулсузбу?</p>
+  <button type="button" id="acceptFare">Макулмун</button>
+  <button type="button" id="rejectFare">Жокко чыгаруу</button>
+</div>
     <button class="primary" id="submitButton" type="submit">
       🚕 Такси чакыруу
     </button>
