@@ -167,7 +167,6 @@ function initDriverMap() {
 }
 
 function updateDriverMarker(latitude, longitude) {
-  
   if (!driverMap) return;
 
   const position = [latitude, longitude];
@@ -179,42 +178,19 @@ function updateDriverMarker(latitude, longitude) {
     driverMarker.setLatLng(position);
   }
 
-  driverMap.setView(position, 15);
-}
-
-
-
-function showCustomerMarker(latitude, longitude) {
-  if (!driverMap) return;
-
-  selectedCustomerPosition = [latitude, longitude];
-
-  if (customerMarker) {
-    customerMarker.setLatLng(selectedCustomerPosition);
-  } else {
-    customerMarker = L.marker(selectedCustomerPosition)
-      .addTo(driverMap);
-
-    customerMarker.bindPopup("📍 Кардардын турган жери");
-  }
-
-  customerMarker.openPopup();
-setTimeout(() => {
-  driverMap.invalidateSize(true);
-}, 300);
-  if (driverMarker) {
+  if (selectedCustomerPosition) {
     const bounds = L.latLngBounds([
-      driverMarker.getLatLng(),
+      position,
       selectedCustomerPosition
     ]);
 
     driverMap.fitBounds(bounds, {
-      padding: [35, 35],
+      padding: [40, 40],
       maxZoom: 15,
       animate: false
     });
   } else {
-    driverMap.setView(selectedCustomerPosition, 15);
+    driverMap.setView(position, 15);
   }
 }
 
