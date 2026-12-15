@@ -353,6 +353,10 @@ async function getRoadDistance(start, end) {
 
   return data.routes[0].distance / 1000;
 }
+  // ЖОЛ АКЫСЫН ТАСТЫКТОО ҮЧҮН
+let pendingOrder = null;
+let calculatedFare = 0;
+let calculatedDistance = 0;
 // БУЙРУТМА БЕРҮҮ
 
 bookingForm.addEventListener("submit", async function(e) {
